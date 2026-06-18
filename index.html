@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0f4c81">
+  <title>Control de Asistencias Escolares</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <div class="brand-mark" aria-hidden="true">
+        <span>C</span>
+      </div>
+      <div>
+        <p class="eyebrow">Conteo escolar</p>
+        <h1>Control de Asistencias Escolares</h1>
+      </div>
+    </header>
+
+    <main>
+      <section id="inicio" class="screen active">
+        <div class="hero-panel">
+          <div class="hero-copy">
+            <p class="eyebrow">Panel principal</p>
+            <h2>Administra alumnos y asistencias desde tu dispositivo.</h2>
+            <p>Guarda registros localmente, toma asistencia por grupo y revisa reportes sin conexión después de abrir la app.</p>
+          </div>
+          <div class="summary-grid" id="homeSummary">
+            <article>
+              <strong id="totalStudents">0</strong>
+              <span>Alumnos</span>
+            </article>
+            <article>
+              <strong id="totalGroups">0</strong>
+              <span>Grupos</span>
+            </article>
+            <article>
+              <strong id="totalRecords">0</strong>
+              <span>Registros</span>
+            </article>
+          </div>
+        </div>
+
+        <div class="quick-actions">
+          <button class="action-card" data-target="registro">
+            <span class="action-icon">+</span>
+            Registrar alumno
+          </button>
+          <button class="action-card" data-target="asistencia">
+            <span class="action-icon">✓</span>
+            Tomar asistencia
+          </button>
+          <button class="action-card" data-target="reportes">
+            <span class="action-icon">%</span>
+            Ver reportes
+          </button>
+        </div>
+      </section>
+
+      <section id="registro" class="screen">
+        <div class="section-title">
+          <p class="eyebrow">Alta de alumnos</p>
+          <h2>Registrar alumno</h2>
+        </div>
+
+        <form id="studentForm" class="card form-card">
+          <label for="studentName">Nombre del alumno</label>
+          <input id="studentName" type="text" placeholder="Ej. Ana López" autocomplete="name">
+
+          <label for="studentId">Matrícula</label>
+          <input id="studentId" type="text" placeholder="Ej. A-1024" autocomplete="off">
+
+          <label for="studentGroup">Grupo</label>
+          <input id="studentGroup" type="text" placeholder="Ej. 2A" autocomplete="off">
+
+          <button class="primary-button" type="submit">Guardar alumno</button>
+        </form>
+      </section>
+
+      <section id="alumnos" class="screen">
+        <div class="section-title">
+          <p class="eyebrow">Directorio</p>
+          <h2>Alumnos registrados</h2>
+        </div>
+
+        <div class="toolbar">
+          <input id="studentSearch" type="search" placeholder="Buscar por nombre, matrícula o grupo">
+        </div>
+
+        <div id="studentList" class="list-stack"></div>
+      </section>
+
+      <section id="asistencia" class="screen">
+        <div class="section-title">
+          <p class="eyebrow">Registro diario</p>
+          <h2>Tomar asistencia</h2>
+        </div>
+
+        <div class="card attendance-toolbar">
+          <label for="groupFilter">Grupo</label>
+          <select id="groupFilter"></select>
+          <p id="attendanceDate"></p>
+        </div>
+
+        <div id="attendanceList" class="list-stack"></div>
+      </section>
+
+      <section id="reportes" class="screen">
+        <div class="section-title report-heading">
+          <div>
+            <p class="eyebrow">Historial</p>
+            <h2>Reportes</h2>
+          </div>
+          <button id="clearReportsBtn" class="ghost-button" type="button">Limpiar reportes</button>
+        </div>
+
+        <div class="summary-grid report-summary">
+          <article>
+            <strong id="presentCount">0</strong>
+            <span>Presentes</span>
+          </article>
+          <article>
+            <strong id="absentCount">0</strong>
+            <span>Faltas</span>
+          </article>
+          <article>
+            <strong id="lateCount">0</strong>
+            <span>Retardos</span>
+          </article>
+        </div>
+
+        <div id="reportList" class="list-stack"></div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Navegación principal">
+      <button class="nav-button active" data-target="inicio" type="button">
+        <span>⌂</span>
+        Inicio
+      </button>
+      <button class="nav-button" data-target="registro" type="button">
+        <span>+</span>
+        Registro
+      </button>
+      <button class="nav-button" data-target="alumnos" type="button">
+        <span>☰</span>
+        Alumnos
+      </button>
+      <button class="nav-button" data-target="asistencia" type="button">
+        <span>✓</span>
+        Asistencia
+      </button>
+      <button class="nav-button" data-target="reportes" type="button">
+        <span>%</span>
+        Reportes
+      </button>
+    </nav>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
